@@ -1,0 +1,82 @@
+.hero-section {
+    position: relative;
+    height: 80vh; /* 80% da altura da tela */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('../img/hero-image.jpg') no-repeat center center; /* Caminho para sua imagem */
+    background-size: cover;
+    color: white;
+}
+
+/* Camada escura sobre a imagem para melhor legibilidade do texto */
+.hero-section .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Cor preta com 60% de opacidade */
+    z-index: 1;
+}
+
+/* Conteúdo da Seção Hero (texto e botões) */
+.hero-section .hero-content {
+    position: relative;
+    z-index: 2; /* Garante que o conteúdo fique acima da camada escura */
+}
+
+.hero-content h1 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-buttons .btn-primary {
+    background-color: #0d6efd; /* Azul primário do Bootstrap */
+    border-color: #0d6efd;
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+.hero-buttons .btn-outline-light {
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+/* --- Seção Sobre (Por que adotar?) --- */
+.benefit-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.benefit-card .card-number {
+    width: 40px;
+    height: 40px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+/* --- Seção FAQ --- */
+.faq-section .accordion-button:not(.collapsed) {
+    color: #0c63e4;
+    background-color: #e7f1ff;
+}
+
+.accordion-item {
+    margin-bottom: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #dee2e6;
+}

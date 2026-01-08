@@ -1,0 +1,24 @@
+/* static/css/styles-auth.css */
+
+.auth-page-bg {
+    background-color: #f8f9fa; /* Mesmo cinza claro do quiz */
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    min-height: calc(100vh - 56px - 58px); /* Calcula a altura da tela menos a navbar e o footer */
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 0;
+}
+
+/* O componente form-floating do Bootstrap é ótimo, mas 
+   vamos dar um pequeno ajuste para o label não ficar tão pequeno */
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    padding: 1rem 0.75rem;
+}
+
+.form-floating > label {
+    padding: 1rem 0.75rem;
+}

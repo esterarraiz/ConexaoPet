@@ -1,0 +1,48 @@
+/* static/css/styles-resultados.css */
+
+/* Reutilizando o estilo de fundo que já temos */
+.page-bg {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 56px - 58px);
+}
+
+.pet-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.pet-card .card-img-top {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* NOVO ESTILO PARA AS TAGS DE INFORMAÇÃO */
+.info-badge {
+    font-size: 0.8rem;
+    padding: 0.4em 0.7em;
+    font-weight: 500;
+}
+
+/* Cores claras para as tags */
+.badge-light-primary {
+    background-color: rgba(var(--bs-primary-rgb), 0.15);
+    color: var(--bs-primary);
+}
+
+.badge-light-secondary {
+    background-color: rgba(var(--bs-secondary-rgb), 0.15);
+    color: var(--bs-secondary);
+}
+
+/* Garante que o corpo do card use todo o espaço vertical */
+.pet-card .card-body {
+    display: flex;
+    flex-direction: column;
+}

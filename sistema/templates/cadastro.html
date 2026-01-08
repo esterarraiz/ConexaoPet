@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_local %}
+    <link rel="stylesheet" href="{% static 'css/styles-auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="card shadow-lg border-0 rounded-lg mt-5 mb-5">
+                    <div class="card-header">
+                        <h3 class="text-center font-weight-light my-4">Crie sua Conta</h3>
+                    </div>
+                    <div class="card-body p-4">
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-danger text-center" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form action="{% url 'cadastro' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3 mb-md-0">
+                                        <input class="form-control" id="primeiro_nome" name="primeiro_nome" type="text" placeholder="Seu primeiro nome" required />
+                                        <label for="primeiro_nome">Primeiro nome</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" id="ultimo_nome" name="ultimo_nome" type="text" placeholder="Seu sobrenome" required />
+                                        <label for="ultimo_nome">Sobrenome</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input class="form-control" id="usuario" name="usuario" type="text" placeholder="nome.de.usuario" required />
+                                <label for="usuario">Usuário</label>
+                            </div>
+                            
+                            <div class="form-floating mb-3">
+                                <input class="form-control" id="email" name="email" type="email" placeholder="nome@exemplo.com" required />
+                                <label for="email">Endereço de email</label>
+                            </div>
+                            
+                            <div class="form-floating mb-3">
+                                <input class="form-control" id="cpf" name="cpf" type="text" placeholder="000.000.000-00" required />
+                                <label for="cpf">CPF</label>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3 mb-md-0">
+                                        <input class="form-control" id="senha" name="senha" type="password" placeholder="Crie uma senha" required />
+                                        <label for="senha">Senha</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" id="confirm_senha" name="confirm_senha" type="password" placeholder="Confirme a senha" required />
+                                        <label for="confirm_senha">Confirme a senha</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 mb-0">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-block btn-lg">Criar Conta</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center py-3">
+                        <div class="small"><a href="{% url 'login' %}">Já tem uma conta? Faça o login</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

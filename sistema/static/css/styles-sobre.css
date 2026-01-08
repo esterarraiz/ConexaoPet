@@ -1,0 +1,44 @@
+.page-bg {
+    background-color: #f8f9fa;
+}
+
+/* --- Seção Hero --- */
+.about-hero {
+    position: relative;
+    height: 60vh;
+    background: url('../img/about-hero-bg.jpg') no-repeat center center; /* IMAGEM DE FUNDO */
+    background-size: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Camada escura para legibilidade */
+}
+
+/* --- Seção Amor (faixa azul) --- */
+.love-section {
+    background: var(--bs-primary); /* Cor primária do Bootstrap */
+    background-image: linear-gradient(315deg, var(--bs-primary) 0%, #2980b9 74%);
+}
+
+/* --- Cards de Propósito --- */
+.purpose-card {
+    border-radius: 15px !important;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.purpose-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* --- Texto de Conclusão --- */
+.conclusion-text {
+    font-weight: 300;
+    background: -webkit-linear-gradient(45deg, var(--bs-primary), #8e44ad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

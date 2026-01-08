@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_local %}
+    <link rel="stylesheet" href="{% static 'css/styles-pet-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-bg">
+    <div class="container py-5">
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+                <div class="image-container shadow-lg">
+                    {% if petdetail.imagem %}
+                        <img src="{{ petdetail.imagem.url }}" class="img-fluid pet-image" alt="Foto de {{ petdetail.titulo }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder.png' %}" class="img-fluid pet-image" alt="Sem foto">
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <h1 class="fw-bold display-5">{{ petdetail.titulo }}</h1>
+                <p class="text-muted fs-5 mb-4">
+                    <i class="bi bi-geo-alt-fill"></i> {{ petdetail.cidade }}, {{ petdetail.estado }}
+                </p>
+
+                <div class="mb-4">
+                    <span class="detail-tag"><i class="bi bi-rulers me-2"></i>{{ petdetail.get_porte_display }}</span>
+                    <span class="detail-tag"><i class="bi bi-gender-ambiguous me-2"></i>{{ petdetail.get_sexo_display }}</span>
+                    {% if petdetail.castrado %}
+                        <span class="detail-tag"><i class="bi bi-check-circle-fill me-2"></i>Castrado</span>
+                    {% else %}
+                        <span class="detail-tag"><i class="bi bi-x-circle-fill me-2"></i>Não Castrado</span>
+                    {% endif %}
+                    {% if petdetail.caracteristicas %}
+                        <span class="detail-tag"><i class="bi bi-balloon-heart-fill me-2"></i>{{ petdetail.get_caracteristicas_display }}</span>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <div class="my-4">
+                    <h5 class="fw-bold">Sobre o pet</h5>
+                    <ul class="list-unstyled pet-info-list">
+                        <li>
+                            <strong>Espécie:</strong>
+                            <span>{{ petdetail.get_especie_display }}</span>
+                        </li>
+                        <li>
+                            <strong>Raça:</strong>
+                            <span>{{ petdetail.raca|default:"Não informada" }}</span>
+                        </li>
+                         <li>
+                            <strong>Idade:</strong>
+                            <span>{{ petdetail.idade }} anos</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <hr>
+                
+                <div class="my-4">
+                     <h5 class="fw-bold">Ficou interessado?</h5>
+                     <p class="text-muted">Entre em contato diretamente com o doador pelo WhatsApp para combinar a adoção!</p>
+                     <div class="d-grid">
+                        {% if petdetail.whatsapp %}
+                            <a href="https://wa.me/55{{ petdetail.whatsapp }}?text=Olá! Vi a divulgação do(a) *{{ petdetail.titulo }}* no ChamegoPet e gostaria de conversar sobre a adoção." 
+                               target="_blank" 
+                               class="btn btn-success btn-lg">
+                                <i class="bi bi-whatsapp me-2"></i> Entrar em contato
+                            </a>
+                        {% else %}
+                            <p class="alert alert-warning">O doador não forneceu um número de WhatsApp.</p>
+                        {% endif %}
+                     </div>
+                </div>
+
+                <div class="text-center text-muted small mt-5">
+                    Divulgado por: {{ petdetail.usuario.get_full_name|default:petdetail.usuario.username }} em {{ petdetail.date_posted|date:"d/m/Y" }}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

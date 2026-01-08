@@ -1,0 +1,58 @@
+/* static/css/styles-divulgar.css */
+
+.divulgar-pet-bg {
+    background-color: #f8f9fa;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    min-height: calc(100vh - 56px - 58px); /* Ajuste a altura subtraindo navbar e footer */
+}
+
+.form-container {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dee2e6;
+}
+
+.form-slider-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.form-slider {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+.form-step {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.step-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--bs-primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.btn-prev.d-none {
+    display: none !important;
+}
+
+.btn-next.d-none {
+    display: none !important;
+}
+
+.btn-custom {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.btn-custom:hover {
+    background-color: var(--bs-primary-dark);
+    color: white;
+}

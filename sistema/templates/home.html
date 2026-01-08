@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block css_local %}
+    <link type="text/css" rel="stylesheet" href="{% static 'css/styles-home.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container text-center hero-content">
+        <h1 class="display-4 fw-bold">Dê um Lar para um Pet</h1>
+        <p class="lead my-4">Transforme a vida de um animal e ganhe um amigo para sempre</p>
+        <div class="hero-buttons">
+            <a href="{% url 'petideal' %}" class="btn btn-primary btn-lg mx-2">Encontre o pet ideal para você</a>
+            <a href="{% url 'divulgar_pet' %}" class="btn btn-outline-light btn-lg mx-2">Cadastrar Pet</a>
+        </div>
+    </div>
+</section>
+
+<main>
+    <section id="sobre" class="about py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Por que adotar?</h2>
+            <p class="text-center mb-5">Abaixo estão quatro motivos para você adotar um animalzinho!</p>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card text-center p-4">
+                        <div class="card-number">1</div>
+                        <h3>Dê uma segunda chance</h3>
+                        <p>Adotar um animalzinho não apenas muda a vida do pet, mas também a sua. Ao oferecer um lar amoroso a um animal resgatado, você está contribuindo para uma segunda chance na vida dele.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card text-center p-4">
+                        <div class="card-number">2</div>
+                        <h3>Amor Incondicional</h3>
+                        <p>Os pets adotados têm um senso especial de gratidão. Eles mostram amor incondicional e se tornam parte integrante da família, trazendo alegria e companheirismo.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card text-center p-4">
+                        <div class="card-number">3</div>
+                        <h3>Reduza o abandono</h3>
+                        <p>Ao adotar um pet, você está ajudando a reduzir o número de animais abandonados em abrigos. Sua decisão pode salvar a vida de um animal que aguarda por um lar afetuoso.</p>
+                    </div>
+                </div>
+                 <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card text-center p-4">
+                        <div class="card-number">4</div>
+                        <h3>Realização Profunda</h3>
+                        <p>A adoção de um pet traz um sentimento profundo de realização. Você está fazendo uma diferença significativa na vida de um ser vivo, oferecendo amor e cuidados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Perguntas Frequentes</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            Como faço para adotar um pet?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Para adotar um pet, navegue até a seção "Adotar" no menu. Lá você encontrará a lista de pets disponíveis. Clique no botão "Saiba mais" no card do pet desejado e siga as instruções para entrar em contato com o doador.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Posso cadastrar um pet para adoção?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Sim! Vá para a seção "Cadastrar Pet" no menu. Preencha o formulário com as informações do animal que você deseja colocar para adoção. Após o envio, sua divulgação ficará visível para todos os usuários.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            O que preciso para cadastrar um pet?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                           Você precisa estar logado no sistema. O cadastro é simples e pede informações como nome do pet, espécie, raça, idade, uma descrição e uma foto. Quanto mais detalhes, maiores as chances de encontrar um lar!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

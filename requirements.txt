@@ -1,0 +1,8 @@
+Django
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+python-decouple
+django-widget-tweaks
+pillow
+psycopg2-binary

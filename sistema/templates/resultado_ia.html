@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_local %}
+    {# Link para o novo arquivo CSS #}
+    <link rel="stylesheet" href="{% static 'css/styles-resultados.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-bg">
+    <div class="container py-5">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-5">Pets compatíveis com você 🐾</h2>
+            <p class="lead text-muted">Com base nas suas respostas, estes são os pets que mais combinam com seu perfil!</p>
+        </div>
+
+        <div class="row">
+            {% for pet in pets %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="pet-card card h-100 shadow-sm border-0 position-relative">
+                        
+                        {# Bloco de Imagem #}
+                        {% if pet.imagem and pet.imagem.url %}
+                            <img src="{{ pet.imagem.url }}" class="card-img-top" alt="Foto de {{ pet.titulo }}">
+                        {% else %}
+                            <img src="{% static 'img/placeholder.png' %}" class="card-img-top" alt="Sem foto">
+                        {% endif %}
+
+                        {# Badge de Compatibilidade com Cor Dinâmica #}
+                        <span class="badge position-absolute top-0 end-0 m-3 shadow-sm compat-badge 
+                            {% if pet.compatibilidade >= 70 %}bg-success{% elif pet.compatibilidade >= 50 %}bg-primary{% else %}bg-warning text-dark{% endif %}">
+                            <i class="bi bi-check-circle-fill me-1"></i> {{ pet.compatibilidade }}% Compatível
+                        </span>
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ pet.titulo }}</h5>
+                            
+                            {% if pet.cidade and pet.estado %}
+                            <p class="card-text text-muted small mb-3">
+                                <i class="bi bi-geo-alt-fill"></i> {{ pet.cidade }}, {{ pet.estado }}
+                            </p>
+                            {% endif %}
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge rounded-pill badge-light-primary info-badge"><i class="bi bi-tag-fill me-1"></i> {{ pet.get_especie_display }}</span>
+                                <span class="badge rounded-pill badge-light-secondary info-badge"><i class="bi bi-rulers me-1"></i> {{ pet.get_porte_display }}</span>
+                                <span class="badge rounded-pill badge-light-secondary info-badge"><i class="bi bi-gender-ambiguous me-1"></i> {{ pet.get_sexo_display }}</span>
+                                <span class="badge rounded-pill badge-light-secondary info-badge"><i class="bi bi-balloon-heart-fill me-1"></i> {{ pet.get_caracteristicas_display }}</span>
+                            </div>
+                            
+                            <div class="mt-auto pt-3">
+                                <div class="d-grid">
+                                    <a href="{% url 'pet_detail' pet.id %}" class="btn btn-primary">
+                                        Saiba Mais
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="text-center p-5 bg-white rounded shadow-sm mt-4">
+                        <i class="bi bi-emoji-frown display-1 text-muted"></i>
+                        <h4 class="mt-3">Nenhum pet compatível encontrado</h4>
+                        <p class="text-muted">Não encontramos pets que correspondam ao seu perfil no momento. <br>Que tal tentar refazer o quiz com outras opções?</p>
+                        
+                        <a href="{% url 'petideal' %}" class="btn btn-primary mt-3">Refazer o quiz</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

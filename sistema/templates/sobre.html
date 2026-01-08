@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_local %}
+    <link rel="stylesheet" href="{% static 'css/styles-sobre.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="about-hero d-flex align-items-center justify-content-center text-center text-white">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+        <h1 class="display-3 fw-bold">🐾 Sobre Nós</h1>
+        <p class="lead fs-2 my-4">Mais do que um site, somos um encontro de almas.</p>
+    </div>
+</header>
+
+<div class="page-bg">
+    <div class="container py-5">
+
+        <section class="text-center my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-light fst-italic">"Aqui, acreditamos que cada pet tem uma missão no mundo: amar incondicionalmente alguém."</h2>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <section class="my-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold">Paixão e Tecnologia de Mãos Dadas</h3>
+                    <p class="text-muted">Nós somos apaixonados por animais e por tecnologia — e unimos esses dois mundos para criar uma plataforma única, onde pessoas incríveis encontram seus companheiros perfeitos com a ajuda da inteligência artificial.</p>
+                    <p class="text-muted">Criamos uma IA treinada para entender não só suas respostas, mas seu jeito de viver, seus hábitos e suas preferências. Em poucos segundos, ela te ajuda a descobrir qual pet é ideal para sua rotina, seu espaço e seu coração.</p>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="{% static 'img/about-tech.svg' %}" alt="Tecnologia e Amor" class="img-fluid" style="max-width: 350px;">
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<section class="love-section text-center text-white py-5">
+    <div class="container">
+        <i class="bi bi-heart-fill display-1"></i>
+        <h2 class="display-5 fw-bold mt-3">Mas nada disso teria sentido sem o amor.</h2>
+        <p class="lead fs-4 mt-3">Amor por cada patinha resgatada, cada rabinho abanando e cada olhar que brilha de esperança.</p>
+    </div>
+</section>
+
+<div class="page-bg">
+    <div class="container py-5">
+        
+        <section class="my-5 text-center">
+            <h2 class="fw-bold mb-5">Nosso propósito é claro:</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card purpose-card h-100 p-4 shadow-sm border-0">
+                        <i class="bi bi-megaphone-fill display-4 text-primary mb-3"></i>
+                        <h5 class="fw-bold">Dar Visibilidade</h5>
+                        <p class="text-muted">A pets que precisam de um lar, conectando-os a pessoas dispostas a dar uma segunda chance.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card purpose-card h-100 p-4 shadow-sm border-0">
+                        <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                        <h5 class="fw-bold">Facilitar a Adoção Responsável</h5>
+                        <p class="text-muted">Oferecendo ferramentas que ajudam a garantir que a adoção seja segura e bem-sucedida para ambos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card purpose-card h-100 p-4 shadow-sm border-0">
+                        <i class="bi bi-lightbulb-fill display-4 text-primary mb-3"></i>
+                        <h5 class="fw-bold">Promover a Escolha Consciente</h5>
+                        <p class="text-muted">Usando nossa IA para que a escolha do pet seja conectada com seu verdadeiro estilo de vida.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <section class="text-center my-5">
+            <h2 class="fw-bold">Porque adotar muda duas vidas:</h2>
+            <p class="conclusion-text display-4 mt-4">✨ a do pet... e a sua.</p>
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

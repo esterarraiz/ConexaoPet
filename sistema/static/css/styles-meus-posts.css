@@ -1,0 +1,28 @@
+/* static/css/styles-meus-posts.css */
+
+.page-bg {
+    background-color: #f8f9fa; /* Fundo cinza claro padrão */
+    min-height: calc(100vh - 56px - 58px); /* Altura da tela menos navbar e footer */
+}
+
+.pet-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 15px !important; /* Bordas mais arredondadas */
+    overflow: hidden; /* Garante que a imagem não vaze das bordas arredondadas */
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Garante que todas as imagens dos cards tenham a mesma proporção */
+.pet-card .card-img-top {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Proporção da imagem (largura / altura) */
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.pet-card .card-body {
+    padding: 1.25rem;
+}

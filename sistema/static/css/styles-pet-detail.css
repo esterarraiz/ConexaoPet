@@ -1,0 +1,44 @@
+/* static/css/styles-pet-detail.css */
+
+.page-bg {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 56px - 58px);
+}
+
+.image-container {
+    border-radius: 20px;
+    overflow: hidden;
+    position: sticky; /* Efeito para a imagem "flutuar" ao rolar a página */
+    top: 2rem;
+}
+
+.pet-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Garante que a imagem seja sempre quadrada */
+    object-fit: cover;
+}
+
+.detail-tag {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    margin: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.detail-tag i {
+    color: var(--bs-primary); /* Cor primária do Bootstrap */
+}
+
+.pet-info-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.pet-info-list li:last-child {
+    border-bottom: none;
+}

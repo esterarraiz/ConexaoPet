@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_local %}
+    {# Podemos reutilizar o mesmo arquivo CSS das páginas de login/cadastro #}
+    <link rel="stylesheet" href="{% static 'css/styles-auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                
+                <div class="card shadow-lg border-0 rounded-lg mt-5 text-center">
+                    <div class="card-body p-4 p-sm-5">
+                        
+                        <div class="mb-4">
+                            <i class="bi bi-exclamation-triangle-fill display-1 text-danger"></i>
+                        </div>
+
+                        <h3 class="card-title mb-3">Confirmar Exclusão</h3>
+
+                        <p class="text-muted">Você tem certeza que deseja excluir permanentemente a divulgação de:</p>
+
+                        <div class="pet-info-box d-flex align-items-center p-3 my-4 rounded border">
+                            {% if pet.imagem %}
+                                <img src="{{ pet.imagem.url }}" alt="Foto de {{ pet.titulo }}" class="pet-thumbnail">
+                            {% else %}
+                                <img src="{% static 'img/placeholder.png' %}" alt="Sem foto" class="pet-thumbnail">
+                            {% endif %}
+                            <strong class="ms-3 fs-5">{{ pet.titulo }}</strong>
+                        </div>
+
+                        <p class="text-danger"><strong>Atenção:</strong> Esta ação não pode ser desfeita.</p>
+
+                        <form method="POST" class="mt-4">
+                            {% csrf_token %}
+                            <div class="d-grid gap-2 d-sm-flex justify-content-center">
+                                <button type="submit" class="btn btn-danger btn-lg px-4">Sim, Excluir</button>
+                                <a href="{% url 'minhas_divulgacoes' %}" class="btn btn-secondary btn-lg px-4">Cancelar</a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_local %}
+    {# Adicionamos um CSS inline para um pequeno detalhe na miniatura da imagem #}
+    <style>
+        .pet-thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+{% endblock %}
